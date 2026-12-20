@@ -41,6 +41,8 @@ static const int     VITAS_POT_PIN       = 9;
 #endif
 // ======================================================================
 
+#include "vitas_oled.h"
+
 #define VITAS_MOTOR_FREQ 1000
 #define VITAS_MOTOR_RES  8          // duty 0-255
 #define VITAS_SERVO_SLOT_US 4000    // 5 slots x 4 ms = 20 ms frame
@@ -165,11 +167,29 @@ static inline int pot(int outMin, int outMax) {
   return map(pot(), 0, 4095, outMin, outMax);
 }
 
-static inline void wait_sw_a() {
+// Shows "VITAS32 / Press SW A", waits for press + release, then clears the screen.
+// wait_sw_a(false) waits without touching the screen (use it when another task draws).
+static inline void wait_sw_a(bool screen = true) {
+  if (screen) {
+    lock();
+    oled.clear();
+    oled.textSize(2);
+    oled.textCenter(14, "VITAS32");
+    oled.textSize(1);
+    oled.textCenter(40, "Press SW A");
+    oled.show();
+    unlock();
+  }
   while (!sw_a()) delay(5);   // wait for press
   delay(30);                  // debounce
   while (sw_a()) delay(5);    // wait for release
   delay(30);
+  if (screen) {
+    lock();
+    oled.clear();
+    oled.show();              // show() is needed, clear() alone only clears the buffer
+    unlock();
+  }
 }
 
 static inline int analog(int channel) {
@@ -203,8 +223,6 @@ static inline void SR(int s)  { motor(1,  s); motor(2,  s); motor(3, -s); motor(
 static inline void TL(int s)  { motor(1,  0); motor(2,  0); motor(3,  s); motor(4,  s); }
 static inline void TR(int s)  { motor(1,  s); motor(2,  s); motor(3,  0); motor(4,  0); }
 static inline void AO()       { for (int i = 1; i <= 4; i++) motor(i, 0); }
-
-#include "vitas_oled.h"
 
 // ============================ sleep() ============================
 #ifdef sleep

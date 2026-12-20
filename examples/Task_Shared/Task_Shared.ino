@@ -19,7 +19,7 @@ void sensors() {
 }
 
 void button() {
-  wait_sw_a();               // waits for a press, without stopping the other tasks
+  wait_sw_a(false);               // waits for a press, without stopping the other tasks
   running = !running;
   presses++;
 }

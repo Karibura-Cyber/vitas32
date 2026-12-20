@@ -16,7 +16,7 @@ shared<int>  doing = STOP;
 // the "brain": every press of SW A sends the next order
 void brain() {
   static int next = GO_FORWARD;
-  wait_sw_a();
+  wait_sw_a(false);
   orders.send(next);
   next++;
   if (next > STOP) next = GO_FORWARD;

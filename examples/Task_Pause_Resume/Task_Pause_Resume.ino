@@ -20,7 +20,7 @@ void setup() {
 }
 
 void loop() {
-  wait_sw_a();
+  wait_sw_a(false);
   if (task_running(dance)) {
     task_pause(dance);
     ao();

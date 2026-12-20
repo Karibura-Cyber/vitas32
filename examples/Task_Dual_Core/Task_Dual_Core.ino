@@ -45,7 +45,7 @@ void setup() {
 void loop() {
   if (sw_a()) {        // press SW A to print the task table to Serial
     task_list();
-    wait_sw_a();
+    wait_sw_a(false);
   }
   sleep(20);
 }

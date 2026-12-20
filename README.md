@@ -27,6 +27,9 @@ motor(ch, speed) servo(ch, angle) sw_a() wait_sw_a() analog(ch) digital(ch)
 fd bk sl sr tl tr fd2 bk2 ao   (channels 1-2)
 FD BK SL SR TL TR FD2 BK2 AO   (channels 1-4)
 
+wait_sw_a()        shows "VITAS32 / Press SW A" on the OLED, waits for the button, then clears the screen
+wait_sw_a(false)   only waits; use it when another task is drawing on the screen
+
 ## OLED
 oled.text(x, y, "format %d", value)   printf-style, '\n' = new line
 oled.textCenter(y, "format", ...)
