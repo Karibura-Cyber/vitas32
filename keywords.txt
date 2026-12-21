@@ -61,3 +61,8 @@ count	KEYWORD2
 get	KEYWORD2
 set	KEYWORD2
 ANY_CORE	LITERAL1
+wifi_ota	KEYWORD2
+wifi_ota_busy	KEYWORD2
+wifi_ota_clients	KEYWORD2
+wifi_ota_percent	KEYWORD2
+wifi_ota_name	KEYWORD2

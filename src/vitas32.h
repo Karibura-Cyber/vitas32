@@ -125,9 +125,13 @@ static inline void _vitas_init() {
 }
 
 // ============================ BASIC ============================
+// true while an OTA upload runs: every motor() call is forced to 0
+inline volatile bool &_vitas_motor_hold() { static volatile bool h = false; return h; }
+
 static inline void motor(int channel, int speed) {
   _vitas_init();
   if (channel < 1 || channel > 4) return;
+  if (_vitas_motor_hold()) speed = 0;
   speed = constrain(speed, -100, 100);
   int i = channel - 1;
   uint32_t duty = map(abs(speed), 0, 100, 0, 255);
@@ -230,5 +234,19 @@ static inline void AO()       { for (int i = 1; i <= 4; i++) motor(i, 0); }
 #endif
 // sleep(ms) = delay(ms), and inside a task() it also ends early when the task is stopped/paused
 #define sleep(ms) _vitas_sleep(ms)
+
+// ===================== wireless upload (WiFi OTA) =====================
+// On by default: every program that includes vitas32.h makes the hotspot VITAS32-xxxx and the
+// Arduino IDE network port, so the next upload can be wireless.  See vitas_wifi_ota.h.
+// Before #include <vitas32.h>:
+//   #define VITAS_WIFI_NAME     "Robot1"     // own name
+//   #define VITAS_WIFI_PASSWORD "12345678"   // password, 8+ characters
+//   #define VITAS_WIFI_OTA_AUTO 0            // turn it off (no WiFi, smaller program)
+#ifndef VITAS_WIFI_OTA_AUTO
+#define VITAS_WIFI_OTA_AUTO 1
+#endif
+#if VITAS_WIFI_OTA_AUTO
+#include "vitas_wifi_ota.h"
+#endif
 
 #endif // VITAS32_H

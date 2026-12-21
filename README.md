@@ -107,3 +107,21 @@ A task may also stop itself: `task_stop(drive);` inside `drive()`.
 - Up to 16 tasks (`#define VITAS_MAX_TASKS 24` for more).
 
 Examples: Task_Basic, Task_Shared, Task_Mailbox, Task_Pause_Resume, Task_Dual_Core.
+
+## Upload without a cable (no shared WiFi needed)
+Both ways make the board show up by itself when you scan - no router, no home WiFi.
+
+Bluetooth (`#include <vitas_ota.h>`, `ble_ota()`): example BLE_OTA.
+
+WiFi hotspot: built in - `#include <vitas32.h>` is enough, nothing to call. On every boot the board
+makes its own WiFi network "VITAS32-xxxx". Join it, then pick Tools > Port > Network ports in
+Arduino IDE and press Upload (or open http://192.168.4.1 and upload the .bin). Faster than
+Bluetooth. Every program with vitas32.h has it, so the next upload is wireless too.
+Example WiFi_OTA.
+
+    #define VITAS_WIFI_NAME     "Robot1"     // optional, before #include <vitas32.h>
+    #define VITAS_WIFI_PASSWORD "12345678"   // optional, 8+ characters
+    #define VITAS_WIFI_OTA_AUTO 0            // turn WiFi upload off
+    wifi_ota_busy()  wifi_ota_clients()  wifi_ota_percent()  wifi_ota_name()
+
+Both need a partition scheme with OTA (e.g. "8M with spiffs (3MB APP/1.5MB SPIFFS)").
