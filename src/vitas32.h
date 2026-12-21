@@ -198,8 +198,8 @@ static inline void wait_sw_a(bool screen = true) {
 
 static inline int analog(int channel) {
   _vitas_init();
-  if (channel < 1 || channel > 8) return 0;
-  return analogRead(VITAS_ADC_PINS[channel - 1]);
+  // if (channel < 1 || channel > 8) return 0;
+  return analogRead(VITAS_ADC_PINS[channel]);
 }
 
 static inline int digital(int channel) {
